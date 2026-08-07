@@ -15,12 +15,8 @@ class ComputerTextGenerator(object):
     @classmethod
     def __generate_horizontal_text(cls, text, font, text_color, font_size, space_width):
         image_font = ImageFont.truetype(font=font, size=font_size)
-        words = text.split(' ')
-        space_width = image_font.getsize(' ')[0] * space_width
 
-        words_width = [image_font.getsize(w)[0] for w in words]
-        text_width =  sum(words_width) + int(space_width) * (len(words) - 1)
-        text_height = max([image_font.getsize(w)[1] for w in words])
+        text_width, text_height = image_font.getsize(text)
 
         txt_img = Image.new('RGBA', (text_width, text_height), (0, 0, 0, 0))
 
@@ -34,9 +30,7 @@ class ComputerTextGenerator(object):
             random.randint(c1[1], c2[1]),
             random.randint(c1[2], c2[2])
         )
-
-        for i, w in enumerate(words):
-            txt_draw.text((sum(words_width[0:i]) + i * int(space_width), 0), w, fill=fill, font=image_font)
+        txt_draw.text((0, 0), text, fill=fill, font=image_font)
 
         return txt_img
 
